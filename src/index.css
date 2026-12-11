@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bodoni Moda", "Cormorant Garamond", Georgia, serif;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-script: "Alex Brush", cursive;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-devanagari: "Noto Serif Devanagari", serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: #F1E3D0;
+    overflow-x: clip;
+  }
+
+  body {
+    margin: 0;
+    background-color: #F1E3D0;
+    overflow-x: clip;
+  }
+
+  /* Guarantee zero double browser caret alongside custom SVG chevrons */
+  select {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    background-image: none;
+  }
+}
+
+/* Rich terracotta-copper couple typography visible cleanly against pastel sky */
+.couple-name-gradient {
+  background: linear-gradient(180deg, #9d3f2b 0%, #ba5d43 52%, #d58862 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.maroon-heading {
+  color: #6b2d30;
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: -0.015em;
+}
+
+/* Hanging temple bell pendulum sway */
+@keyframes bellSwayLeft {
+
+  0%,
+  100% {
+    transform: rotate(-2.2deg);
+  }
+
+  50% {
+    transform: rotate(2.4deg);
+  }
+}
+
+@keyframes bellSwayRight {
+
+  0%,
+  100% {
+    transform: rotate(2.3deg);
+  }
+
+  50% {
+    transform: rotate(-2.1deg);
+  }
+}
+
+@keyframes bellSwaySlow {
+
+  0%,
+  100% {
+    transform: rotate(-1.5deg);
+  }
+
+  50% {
+    transform: rotate(1.7deg);
+  }
+}
+
+.bell-sway-a {
+  transform-origin: top center;
+  animation: bellSwayLeft 4.2s ease-in-out infinite;
+}
+
+.bell-sway-b {
+  transform-origin: top center;
+  animation: bellSwayRight 4.8s ease-in-out infinite;
+}
+
+.bell-sway-c {
+  transform-origin: top center;
+  animation: bellSwaySlow 5.3s ease-in-out infinite;
+}
