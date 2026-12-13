@@ -3,7 +3,11 @@ import { motion, useScroll, useTransform } from 'framer-motion';
 import { BrassBell } from './Ornaments';
 import { assetUrl } from '../utils/assetUrl';
 
-export const HeroSection: React.FC = () => {
+interface HeroSectionProps {
+  opened?: boolean;
+}
+
+export const HeroSection: React.FC<HeroSectionProps> = ({ opened = true }) => {
   const sectionRef = useRef<HTMLDivElement>(null);
   const stickyRef = useRef<HTMLDivElement>(null);
   const imgRef = useRef<HTMLImageElement>(null);
@@ -76,10 +80,14 @@ export const HeroSection: React.FC = () => {
         >
           <motion.div
             initial={{ y: 185, opacity: 0, scale: 0.84, rotate: -18 }}
-            animate={{ y: 0, opacity: 1, scale: 1, rotate: 0 }}
+            animate={
+              opened
+                ? { y: 0, opacity: 1, scale: 1, rotate: 0 }
+                : { y: 185, opacity: 0, scale: 0.84, rotate: -18 }
+            }
             transition={{
               duration: 1.35,
-              delay: 0.4,
+              delay: opened ? 0.3 : 0,
               ease: [0.22, 1, 0.36, 1],
             }}
             className="flex flex-col items-center"
@@ -114,8 +122,8 @@ export const HeroSection: React.FC = () => {
           <div className="flex items-start">
             <motion.div
               initial={{ y: -230, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              transition={{ duration: 1.0, delay: 0.25, type: 'spring', stiffness: 75, damping: 14 }}
+              animate={opened ? { y: 0, opacity: 1 } : { y: -230, opacity: 0 }}
+              transition={{ duration: 1.0, delay: opened ? 0.2 : 0, type: 'spring', stiffness: 75, damping: 14 }}
               className="ml-3 sm:ml-7 md:ml-11"
             >
               <div className="bell-sway-a">
@@ -124,8 +132,8 @@ export const HeroSection: React.FC = () => {
             </motion.div>
             <motion.div
               initial={{ y: -200, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              transition={{ duration: 1.0, delay: 0.4, type: 'spring', stiffness: 75, damping: 14 }}
+              animate={opened ? { y: 0, opacity: 1 } : { y: -200, opacity: 0 }}
+              transition={{ duration: 1.0, delay: opened ? 0.35 : 0, type: 'spring', stiffness: 75, damping: 14 }}
               className="ml-2 sm:ml-5 md:ml-8"
             >
               <div className="bell-sway-b">
@@ -134,8 +142,8 @@ export const HeroSection: React.FC = () => {
             </motion.div>
             <motion.div
               initial={{ y: -180, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              transition={{ duration: 1.0, delay: 0.55, type: 'spring', stiffness: 75, damping: 14 }}
+              animate={opened ? { y: 0, opacity: 1 } : { y: -180, opacity: 0 }}
+              transition={{ duration: 1.0, delay: opened ? 0.5 : 0, type: 'spring', stiffness: 75, damping: 14 }}
               className="ml-2 sm:ml-6 md:ml-11 hidden sm:block"
             >
               <div className="bell-sway-c">
@@ -148,8 +156,8 @@ export const HeroSection: React.FC = () => {
           <div className="flex items-start flex-row-reverse">
             <motion.div
               initial={{ y: -230, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              transition={{ duration: 1.0, delay: 0.25, type: 'spring', stiffness: 75, damping: 14 }}
+              animate={opened ? { y: 0, opacity: 1 } : { y: -230, opacity: 0 }}
+              transition={{ duration: 1.0, delay: opened ? 0.2 : 0, type: 'spring', stiffness: 75, damping: 14 }}
               className="mr-3 sm:mr-7 md:mr-11"
             >
               <div className="bell-sway-b">
@@ -158,8 +166,8 @@ export const HeroSection: React.FC = () => {
             </motion.div>
             <motion.div
               initial={{ y: -200, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              transition={{ duration: 1.0, delay: 0.4, type: 'spring', stiffness: 75, damping: 14 }}
+              animate={opened ? { y: 0, opacity: 1 } : { y: -200, opacity: 0 }}
+              transition={{ duration: 1.0, delay: opened ? 0.35 : 0, type: 'spring', stiffness: 75, damping: 14 }}
               className="mr-2 sm:mr-5 md:mr-8"
             >
               <div className="bell-sway-a">
@@ -168,8 +176,8 @@ export const HeroSection: React.FC = () => {
             </motion.div>
             <motion.div
               initial={{ y: -180, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              transition={{ duration: 1.0, delay: 0.55, type: 'spring', stiffness: 75, damping: 14 }}
+              animate={opened ? { y: 0, opacity: 1 } : { y: -180, opacity: 0 }}
+              transition={{ duration: 1.0, delay: opened ? 0.5 : 0, type: 'spring', stiffness: 75, damping: 14 }}
               className="mr-2 sm:mr-6 md:mr-11 hidden sm:block"
             >
               <div className="bell-sway-c">
@@ -186,7 +194,7 @@ export const HeroSection: React.FC = () => {
         >
           <motion.div
             initial={{ opacity: 0, y: -8 }}
-            animate={{ opacity: 1, y: 0 }}
+            animate={opened ? { opacity: 1, y: 0 } : { opacity: 0, y: -8 }}
             transition={{ duration: 0.75, ease: 'easeOut' }}
             aria-hidden="true"
             className="absolute inset-x-10 sm:inset-x-24 md:inset-x-32 lg:inset-x-36 top-1.5 sm:top-2.5 h-6 sm:h-8 md:h-9 z-0"
@@ -199,7 +207,7 @@ export const HeroSection: React.FC = () => {
           />
           <motion.div
             initial={{ opacity: 0, scale: 0.94 }}
-            animate={{ opacity: 1, scale: 1 }}
+            animate={opened ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.94 }}
             transition={{ duration: 0.85, ease: 'easeOut' }}
             className="relative z-10 w-24 sm:w-52 md:w-64 lg:w-72"
           >
@@ -207,7 +215,7 @@ export const HeroSection: React.FC = () => {
           </motion.div>
           <motion.div
             initial={{ opacity: 0, scale: 0.94 }}
-            animate={{ opacity: 1, scale: 1 }}
+            animate={opened ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.94 }}
             transition={{ duration: 0.85, ease: 'easeOut' }}
             className="relative z-10 w-24 sm:w-52 md:w-64 lg:w-72"
           >

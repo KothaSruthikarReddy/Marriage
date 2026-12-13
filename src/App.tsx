@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { SakuraRain } from 'sakura-rain/react';
+import { RoyalOpeningOverlay } from './components/RoyalOpeningOverlay';
 import { HeroSection } from './components/HeroSection';
 import { InvitationSection } from './components/InvitationSection';
 import { TimelineSection } from './components/TimelineSection';
@@ -10,9 +11,17 @@ import { FooterSection } from './components/FooterSection';
 
 export function App() {
   const [activeLocationId, setActiveLocationId] = useState<string>('loc-1');
+  const [heroOpened, setHeroOpened] = useState<boolean>(false);
+  const [overlayDone, setOverlayDone] = useState<boolean>(false);
 
   return (
     <main className="min-h-screen w-full bg-[#F1E3D0] text-[#4a3531] overflow-x-clip">
+      {!overlayDone && (
+        <RoyalOpeningOverlay
+          onStartOpen={() => setHeroOpened(true)}
+          onComplete={() => setOverlayDone(true)}
+        />
+      )}
       <SakuraRain
         count={40}
         speed={0.70}
@@ -22,7 +31,7 @@ export function App() {
         opacity={[0.45, 0.85]}
         zIndex={50}
       />
-      <HeroSection />
+      <HeroSection opened={heroOpened} />
       <InvitationSection />
       <TimelineSection onSelectEventLocation={setActiveLocationId} />
       <MeetCoupleSection />
