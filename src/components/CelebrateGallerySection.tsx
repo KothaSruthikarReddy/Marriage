@@ -1,6 +1,7 @@
 import React, { useRef, useState } from 'react';
 import { motion, AnimatePresence, useScroll, useTransform, MotionValue } from 'framer-motion';
 import { X } from 'lucide-react';
+import { assetUrl } from '../utils/assetUrl';
 
 interface GalleryItem {
   src: string;
@@ -9,11 +10,11 @@ interface GalleryItem {
 }
 
 const GALLERY_ARC: GalleryItem[] = [
-  { src: '/images/gallery-1.png', alt: 'Misty golden sunrise over lush green valley', baseAngleDeg: -48 },
-  { src: '/images/gallery-2.png', alt: 'Mossy wooden footbridge in emerald forest canopy', baseAngleDeg: -24 },
-  { src: '/images/gallery-3.png', alt: 'Blooming pink lotus pond in golden morning ripples', baseAngleDeg: 0 },
-  { src: '/images/gallery-4.png', alt: 'Serene alpine mountain lake at golden dawn', baseAngleDeg: 24 },
-  { src: '/images/gallery-5.png', alt: 'Sunlit misty turquoise mountain cove reflection', baseAngleDeg: 48 },
+  { src: assetUrl('images/gallery-1.png'), alt: 'Misty golden sunrise over lush green valley', baseAngleDeg: -48 },
+  { src: assetUrl('images/gallery-2.png'), alt: 'Mossy wooden footbridge in emerald forest canopy', baseAngleDeg: -24 },
+  { src: assetUrl('images/gallery-3.png'), alt: 'Blooming pink lotus pond in golden morning ripples', baseAngleDeg: 0 },
+  { src: assetUrl('images/gallery-4.png'), alt: 'Serene alpine mountain lake at golden dawn', baseAngleDeg: 24 },
+  { src: assetUrl('images/gallery-5.png'), alt: 'Sunlit misty turquoise mountain cove reflection', baseAngleDeg: 48 },
 ];
 
 const OrbitalCard: React.FC<{
@@ -127,7 +128,7 @@ export const CelebrateGallerySection: React.FC = () => {
         >
           <div className="relative w-full aspect-[16/9] max-h-[650px] overflow-hidden rounded-t-[13px] sm:rounded-t-[21px] rounded-b-[26px] sm:rounded-b-[42px] bg-[#161210]">
             <img
-              src="/images/couple-celebration.png"
+              src={assetUrl('images/couple-celebration.png')}
               alt="Akash and Drashti celebrating joyfully with raised hands amidst showering rose petals"
               className="w-full h-full object-cover object-center"
             />

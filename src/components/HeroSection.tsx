@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { BrassBell } from './Ornaments';
+import { assetUrl } from '../utils/assetUrl';
 
 export const HeroSection: React.FC = () => {
   const sectionRef = useRef<HTMLDivElement>(null);
@@ -57,7 +58,7 @@ export const HeroSection: React.FC = () => {
         >
           <img
             ref={imgRef}
-            src="/images/hero-temple-unified.png"
+            src={assetUrl('images/hero-temple-unified.png')}
             alt="Golden sandstone temple rising under misty sky with Akash and Drashti walking hand-in-hand up the white marble pathway"
             onLoad={() => {
               if (stickyRef.current && imgRef.current) {
@@ -84,7 +85,7 @@ export const HeroSection: React.FC = () => {
             className="flex flex-col items-center"
           >
             <img
-              src="/images/hero-title-emblem.png"
+              src={assetUrl('images/hero-title-emblem.png')}
               alt="Akash weds Drashti"
               className="w-[195px] sm:w-[290px] md:w-[335px] lg:w-[375px] h-auto block drop-shadow-[0_4px_18px_rgba(255,250,242,0.7)]"
             />
@@ -97,7 +98,7 @@ export const HeroSection: React.FC = () => {
           className="absolute inset-x-0 top-0 z-20 w-full pointer-events-none select-none will-change-transform"
         >
           <img
-            src="/images/hero-temple-fg.png"
+            src={assetUrl('images/hero-temple-fg.png')}
             alt=""
             aria-hidden="true"
             className="w-full h-auto min-h-[175vh] object-cover object-top block"
@@ -190,7 +191,7 @@ export const HeroSection: React.FC = () => {
             aria-hidden="true"
             className="absolute inset-x-10 sm:inset-x-24 md:inset-x-32 lg:inset-x-36 top-1.5 sm:top-2.5 h-6 sm:h-8 md:h-9 z-0"
             style={{
-              backgroundImage: "url('/images/hero-top-border.png')",
+              backgroundImage: `url('${assetUrl('images/hero-top-border.png')}')`,
               backgroundRepeat: 'repeat-x',
               backgroundPosition: 'top center',
               backgroundSize: 'auto 100%',
@@ -202,7 +203,7 @@ export const HeroSection: React.FC = () => {
             transition={{ duration: 0.85, ease: 'easeOut' }}
             className="relative z-10 w-24 sm:w-52 md:w-64 lg:w-72"
           >
-            <img src="/images/toran-corner.png" alt="" aria-hidden="true" className="w-full h-auto block" />
+            <img src={assetUrl('images/toran-corner.png')} alt="" aria-hidden="true" className="w-full h-auto block" />
           </motion.div>
           <motion.div
             initial={{ opacity: 0, scale: 0.94 }}
@@ -211,7 +212,7 @@ export const HeroSection: React.FC = () => {
             className="relative z-10 w-24 sm:w-52 md:w-64 lg:w-72"
           >
             <img
-              src="/images/toran-corner.png"
+              src={assetUrl('images/toran-corner.png')}
               alt=""
               aria-hidden="true"
               className="w-full h-auto block scale-x-[-1]"

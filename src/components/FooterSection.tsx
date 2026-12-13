@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { StarDivider, SunburstDivider } from './Ornaments';
+import { assetUrl } from '../utils/assetUrl';
 
 // Live upcoming Shaadi date matching timeline cards (Saturday, 12th Dec 2026)
 const WEDDING_TARGET_MS = new Date('2026-12-12T19:00:00+05:30').getTime();
@@ -207,7 +208,7 @@ export const FooterSection: React.FC = () => {
           className="relative w-full -mt-32 sm:-mt-56 md:-mt-72 lg:-mt-80 z-10 pointer-events-none will-change-transform"
         >
           <img
-            src="/images/elephant-lotus-pond.png"
+            src={assetUrl('images/elephant-lotus-pond.png')}
             alt="Cascading pink bougainvillea framing a sandstone chhatri dome and ceremonial Indian elephant holding a pink lotus in a pond"
             className="w-full h-auto block object-cover select-none"
           />

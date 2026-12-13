@@ -1,6 +1,7 @@
 import React, { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { GaneshaEmblem } from './Ornaments';
+import { assetUrl } from '../utils/assetUrl';
 
 export const InvitationSection: React.FC = () => {
   const bridgeWrapRef = useRef<HTMLDivElement>(null);
@@ -217,7 +218,7 @@ export const InvitationSection: React.FC = () => {
       {/* Section 4: Background-Removed Peacock Garden Bridge overlapping up into the Invitation Arch (matches frames 359..383) */}
       <div ref={bridgeWrapRef} className="relative z-10 w-full -mt-28 sm:-mt-44 md:-mt-56 pointer-events-none">
         <img
-          src="/images/peacock-garden-bridge.png"
+          src={assetUrl('images/peacock-garden-bridge.png')}
           alt="Symmetrical sandstone chhatris and arched lattice bridge with two royal peacocks overlooking lush botanical gardens"
           className="w-full h-auto block object-cover select-none"
         />

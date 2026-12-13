@@ -1,6 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { FourPointStar, PinkLotus } from './Ornaments';
+import { assetUrl } from '../utils/assetUrl';
 
 export interface TimelineEvent {
   id: string;
@@ -216,7 +217,7 @@ export const TimelineSection: React.FC<{
             />
           </svg>
           <img
-            src="/images/mandap-stage.png"
+            src={assetUrl('images/mandap-stage.png')}
             alt="Ornate Indian wedding mandap stage with crimson velvet curtains, rose-draped marble columns, chandelier, and cream-gold sofa"
             className="relative z-10 w-full h-auto block object-cover select-none"
           />
